@@ -3,6 +3,7 @@ import '../model/cliente.dart';
 import '../repository/cliente_repository.dart';
 import '../repository/cliente_repository_firebase.dart';
 import '../utils/persistence_helper.dart';
+import '../services/analytics_service.dart';
 
 /// DTO para transferência de dados de Cliente entre ViewModel e View.
 /// 
@@ -118,6 +119,7 @@ class ClienteViewModel extends ChangeNotifier {
       cidadeNascimento: cidadeNascimento,
     );
     await _repository.inserir(cliente);
+    await AnalyticsService.logClienteAdicionado();
     await loadClientes(_ultimoFiltro);
   }
 
@@ -138,11 +140,13 @@ class ClienteViewModel extends ChangeNotifier {
       cidadeNascimento: cidadeNascimento,
     );
     await _repository.atualizar(codigo, cliente);
+    await AnalyticsService.logClienteEditado();
     await loadClientes(_ultimoFiltro);
   }
 
   Future<void> removerCliente(int codigo) async {
     await _repository.excluir(codigo);
+    await AnalyticsService.logClienteRemovido();
     await loadClientes(_ultimoFiltro);
   }
 }

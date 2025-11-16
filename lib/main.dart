@@ -13,6 +13,7 @@ import 'firebase_options.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'services/auth_service.dart';
+import 'services/analytics_service.dart';
 
 /// Ponto de entrada da aplicação.
 /// Inicializa Hive, Firebase e os ViewModels com Provider.
@@ -55,6 +56,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Cadastro de Clientes (MVVM + Firebase)',
       theme: ThemeData(primarySwatch: Colors.blue),
+      navigatorObservers: [AnalyticsService.observer],
       home: const AuthWrapper(),
     );
   }

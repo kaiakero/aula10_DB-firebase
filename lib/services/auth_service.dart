@@ -1,5 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
+import 'analytics_service.dart';
 
 /// Serviço para gerenciar autenticação de usuários com Firebase.
 /// 
@@ -27,6 +28,8 @@ class AuthService {
         email: email,
         password: password,
       );
+      await AnalyticsService.logLogin('email');
+      await AnalyticsService.setUserId(credential.user?.uid);
       return credential.user;
     } on FirebaseAuthException catch (e) {
       throw _handleAuthException(e);
@@ -46,6 +49,8 @@ class AuthService {
         email: email,
         password: password,
       );
+      await AnalyticsService.logSignUp('email');
+      await AnalyticsService.setUserId(credential.user?.uid);
       return credential.user;
     } on FirebaseAuthException catch (e) {
       throw _handleAuthException(e);
@@ -84,6 +89,8 @@ class AuthService {
 
       // Faz login no Firebase com a credencial do Google
       final userCredential = await _auth.signInWithCredential(credential);
+      await AnalyticsService.logLogin('google');
+      await AnalyticsService.setUserId(userCredential.user?.uid);
       return userCredential.user;
     } on FirebaseAuthException catch (e) {
       throw _handleAuthException(e);
