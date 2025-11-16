@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "143265688684",
+    "project_id": "aula10-db-360a5",
+    "storage_bucket": "aula10-db-360a5.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:143265688684:android:33e63e80404cb1e7cabc49",
+        "android_client_info": {
+          "package_name": "aula_10.DB"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "143265688684-m0jtfd4ksdmisaltrm73lt74piqi0uvk.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAQwJBIFpJDnKldOJkqA8fe8dTeU7-yTnM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "143265688684-m0jtfd4ksdmisaltrm73lt74piqi0uvk.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
